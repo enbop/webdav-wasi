@@ -1,3 +1,7 @@
+// Derived from Fungi's legacy WebDAV adapter (Apache-2.0).
+// Modified for standalone WASI operation with a local WebDavBackend.
+// https://github.com/enbop/fungi
+
 use std::{io::SeekFrom, pin::Pin, time::SystemTime};
 
 use bytes::{Buf, Bytes};
