@@ -77,3 +77,22 @@ support for native and component builds.
 - The guest can only access directories preopened with `--dir`.
 - WebDAV properties are currently no-op, matching the minimal [fungi](https://github.com/enbop/fungi) extraction.
 - Client compatibility still needs real-world testing with Finder, Windows WebDAV, Cyberduck, rclone, and similar clients.
+
+## Release assets
+
+The release workflow builds and tests with the locked Cargo dependency set and
+Rust 1.98.1. It verifies the notice archive against the lockfile and compiler
+before uploading these assets:
+
+- `webdav-wasi.wasm` and `webdav-wasi.wasm.sha256` (existing asset names).
+- `webdav-wasi-notices.zip`: project license and a conservative dependency and
+  toolchain notice inventory.
+- `webdav-wasi-provenance.json`: source commit, compiler and target, lockfile
+  digest, artifact digests, and target-filtered Cargo dependency resolution.
+- `webdav-wasi-release.sha256`: checksums for those four assets.
+
+Verify the release with `sha256sum --check webdav-wasi-release.sha256`.
+The Cargo resolution is not an exact linked-binary SBOM. If the Cargo.lock,
+target or Rust version changes, review and update the notice inventory before
+releasing. Its internal manifest and SHA256SUMS record the source URLs, versions,
+and checksums used to assemble the notices.
